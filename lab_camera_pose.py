@@ -27,7 +27,7 @@ def run_camera_pose_lab():
         # Todo 1: Convert geographical position and attitude to local Cartesian pose.
         # Todo 1.1: Finish to_SO3() below.
         position_geodetic = element.body_position_in_geo
-        orientation_ned_body = to_SO3(element.body_attitude_in_geo)
+        orientation_ned_body = to_SO3(element.body_attitude_in_geo) # forward arrow is red = x. 
 
         # Compute the pose of the body in the local coordinate system.
         pose_local_body = local_system.to_local_pose(position_geodetic, orientation_ned_body)
@@ -43,13 +43,14 @@ def run_camera_pose_lab():
 
         # Todo 2.2: Construct pose_body_camera correctly using element.
         # Compute the pose of the camera relative to the body.
-        pose_body_camera = SE3()        # Dummy, replace!
+        pose_body_camera = SE3((orientation_body_camera, position_body_camera)) 
 
         # Todo 2.3: Construct pose_local_camera correctly using the poses above.
-        pose_local_camera = SE3()       # Dummy, replace!
+        pose_local_camera = pose_local_body @ pose_body_camera
 
         # Todo 2.4: Add camera coordinate axes to 3d viewer.
         # Add camera coordinate axes to the 3D viewer.
+        viewer_3d.add_camera_axes(pose_local_camera) # looks reasonable, in the perspective camera model, the z axis is facing forward along the optical axis. This is the case here. (easier to see when hiding the body pose in the viewer)
 
         # Todo 3: Undistort the images.
         # Todo 3.1-2: Finish PerspectiveCamera.from_intrinsics() below.
@@ -103,7 +104,7 @@ def to_vector(position: CartesianPosition):
     """Convert to column vector representation."""
 
     # Todo 2.1: Return Cartesian position as a column vector.
-    return np.zeros([3, 1])
+    return np.array([position.x, position.y, position.z]).reshape(-1, 1)
 
 
 class PerspectiveCamera:

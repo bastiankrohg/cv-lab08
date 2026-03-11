@@ -59,7 +59,8 @@ def run_camera_pose_lab():
 
         # Todo 3.3: Undistort image using the camera model. Why should we undistort the image?
         # Undistort the original image, instead of using it directly.
-        undistorted_img = element.image     # Dummy, replace!
+        #undistorted_img = element.image # dummy
+        undistorted_img = camera_model.undistort_image(element.image) # Undistort the original image, no huge difference here, but looks reasonable
 
         # Todo 4: Project a geographic world point into the images
         # Todo 4.1: Finish PerspectiveCamera._compute_camera_projection_matrix() below.
@@ -135,16 +136,24 @@ class PerspectiveCamera:
         """
 
         # Todo 3.1: Construct the calibration matrix correctly.
-        calibration_matrix = np.identity(3)         # Dummy, replace!
+        calibration_matrix = np.array([[intrinsics.fu, intrinsics.s, intrinsics.cu],
+                                        [0., intrinsics.fv, intrinsics.cv],
+                                        [0., 0., 1.]])
 
         # Todo 3.2: Construct the distortion coefficients on the form [k1, k2, 0, 0, k3].
-        distortion_coeffs = np.zeros([1, 5])        # Dummy, replace!
-
+        distortion_coeffs = np.array([intrinsics.k1, intrinsics.k2, 0., 0., intrinsics.k3])    
+        
         return cls(calibration_matrix, distortion_coeffs, pose_world_camera)
 
-    def _compute_camera_projection_matrix(self):
-        # Todo 4.1: Compute camera projection matrix.
-        return np.identity(4)[:3, :]    # Dummy, replace
+    def _compute_camera_projection_matrix(self): # P = K [R t]
+        # Todo 4.1: Compute camera projection matrix. 
+        K = self.calibration_matrix        
+
+        mat = self.pose_world_camera.to_matrix()[:3, :]
+        print(mat.shape)
+
+        #return np.identity(4)[:3, :]    # Dummy, replace
+        return K @ mat
 
     def project_world_point(self, point_world):
         """Projects a world point into pixel coordinates.

@@ -150,7 +150,8 @@ class PerspectiveCamera:
         # Todo 4.1: Compute camera projection matrix. 
         K = self.calibration_matrix        
 
-        Rt = self.pose_world_camera.to_matrix()[:3, :]
+        # Rt = self.pose_world_camera.to_matrix()[:3, :] #WRONG - need to take the inverse, we want the world point from the camera position! 
+        Rt = self._pose_world_camera.inverse().to_matrix()[:3, :]
         #print(Rt.shape) # (3, 4), same as the projection matrix placeholder
 
         #return np.identity(4)[:3, :]    # Dummy, replace

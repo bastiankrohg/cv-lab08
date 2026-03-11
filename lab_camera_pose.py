@@ -73,6 +73,7 @@ def run_camera_pose_lab():
 
         # Todo 4.3: Add the camera frustum to the 3D viewer.
         # Add the camera frustum with the image to the 3D viewer.
+        viewer_3d.add_camera_frustum(camera_model, undistorted_img) # looks reasonable, the frustum is in front of the camera pose and has the same orientation as the camera pose.
 
         # Show the image.
         cv2.imshow(window_name, undistorted_img)
@@ -167,7 +168,7 @@ class PerspectiveCamera:
 
         # Todo 4.2: Implement projection using camera_projection_matrix_.
         # return np.array([self.calibration_matrix[0, 2], self.calibration_matrix[1, 2]])     # Dummy, replace!
-        return hnormalized(self._camera_projection_matrix @ homogeneous(point_world))
+        return hnormalized(self._camera_projection_matrix @ homogeneous(point_world)) 
 
     def undistort_image(self, distorted_image):
         """Undistorts an image corresponding to the camera model.

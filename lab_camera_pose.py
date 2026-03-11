@@ -34,6 +34,7 @@ def run_camera_pose_lab():
 
         # Todo 1.2: Add body coordinate axes to 3d viewer.
         # Add body coordinate axes to the 3D viewer.
+        viewer_3d.add_body_axes(pose_local_body)
 
         # Todo 2: Compute the pose of the camera
         # Todo 2.1: Finish to_vector() below,
@@ -87,9 +88,11 @@ def run_camera_pose_lab():
 
 def to_SO3(attitude: Attitude):
     """Convert to SO3 representation."""
-
+    #print(attitude)
     # Todo 1.1: Compute an SO3 representation of the orientation by composing principal rotations.
-    return SO3()        # Dummy, replace!
+    return SO3(np.array([[attitude.x_rot, 0, 0],
+                        [0, attitude.y_rot, 0],
+                        [0, 0, attitude.z_rot]])) 
 
 
 def to_vector(position: CartesianPosition):

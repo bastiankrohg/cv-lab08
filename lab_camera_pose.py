@@ -149,11 +149,11 @@ class PerspectiveCamera:
         # Todo 4.1: Compute camera projection matrix. 
         K = self.calibration_matrix        
 
-        mat = self.pose_world_camera.to_matrix()[:3, :]
-        print(mat.shape)
+        Rt = self.pose_world_camera.to_matrix()[:3, :]
+        #print(Rt.shape) # (3, 4), same as the projection matrix placeholder
 
         #return np.identity(4)[:3, :]    # Dummy, replace
-        return K @ mat
+        return K @ Rt
 
     def project_world_point(self, point_world):
         """Projects a world point into pixel coordinates.
@@ -166,7 +166,8 @@ class PerspectiveCamera:
             point_world = point_world[:, np.newaxis]
 
         # Todo 4.2: Implement projection using camera_projection_matrix_.
-        return np.array([self.calibration_matrix[0, 2], self.calibration_matrix[1, 2]])     # Dummy, replace!
+        # return np.array([self.calibration_matrix[0, 2], self.calibration_matrix[1, 2]])     # Dummy, replace!
+        return hnormalized(self._camera_projection_matrix @ homogeneous(point_world))
 
     def undistort_image(self, distorted_image):
         """Undistorts an image corresponding to the camera model.

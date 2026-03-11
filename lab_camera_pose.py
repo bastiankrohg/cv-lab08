@@ -89,10 +89,14 @@ def run_camera_pose_lab():
 def to_SO3(attitude: Attitude):
     """Convert to SO3 representation."""
     #print(attitude)
+    rot_x = SO3.rot_x(attitude.x_rot)
+    rot_y = SO3.rot_y(attitude.y_rot)
+    rot_z = SO3.rot_z(attitude.z_rot)
+    rot = SO3.compose(rot_z, rot_y)
+    rot = SO3.compose(rot, rot_x)
+    # print(f"tmp: {tmp}")
     # Todo 1.1: Compute an SO3 representation of the orientation by composing principal rotations.
-    return SO3(np.array([[attitude.x_rot, 0, 0],
-                        [0, attitude.y_rot, 0],
-                        [0, 0, attitude.z_rot]])) 
+    return rot
 
 
 def to_vector(position: CartesianPosition):
